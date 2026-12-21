@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김수운 — 프로덕트 엔지니어를 목표로 하는 개발자</title>
+<meta name="description" content="프로덕트 엔지니어를 목표로 하는 김수운의 개발 및 보안 자동화 포트폴리오. 관제 절차 설계부터 정책 기반 티켓 처리, 분석 화면 개발까지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#18211e;--sub:#53605b;--paper:#f8f9f5;--line:#d7ddd5;--lime:#b4f567;--green:#326448}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #498437;outline-offset:5px}
+.wrap{width:min(1180px,88%);margin:auto}
+h1,h2,h3,p,dl,dd{margin:0}
+.mono,small,time{font:600 12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.06em}
+header{border-bottom:1px solid var(--line)}
+nav,.brand,.actions,.section-head,.tagbar,footer,.link,.row{display:flex;align-items:center}
+nav{height:84px;justify-content:space-between}
+.brand{font-size:20px;letter-spacing:-.06em;font-weight:800;gap:11px}
+.logo{display:grid;grid-template-columns:repeat(3,9px);gap:2px;transform:skewY(-8deg)}
+.logo i{height:9px;background:var(--ink)}
+.logo i:nth-child(2),.logo i:nth-child(7){visibility:hidden}
+.logo i:nth-child(3),.logo i:nth-child(5){background:#85ce45}
+.links{display:flex;gap:38px;font-weight:600;font-size:15px}
+.links a:hover,footer a:hover{color:#467b24}
+.print,.link{padding:10px 18px;border:1px solid #acb6ad;border-radius:8px;font-size:14px;font-weight:650;display:inline-flex;gap:12px;align-items:center;justify-content:center}
+.print:hover,.link:hover{background:#e9efe3}
+.hero{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;min-height:clamp(470px,39vw,575px);padding:44px 0 48px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);letter-spacing:.11em}
+.eyebrow:before{content:"";width:9px;height:9px;background:#91d94a;border:1px solid #538628}
+h1{font-size:clamp(32px,3.95vw,55px);line-height:1.23;letter-spacing:-.065em;font-weight:800;margin:22px 0}
+mark{color:inherit;background:linear-gradient(transparent 68%,var(--lime) 68%,var(--lime) 94%,transparent 94%)}
+.intro{font-size:clamp(16px,1.28vw,18px);color:var(--sub);line-height:1.8}
+.actions{gap:12px;margin-top:30px}
+.link{padding:13px 21px;font-size:15px;gap:19px}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:#35443e}
+.primary b{color:var(--lime)}
+.hero canvas{display:block;width:106%;margin-left:-3%;height:auto;aspect-ratio:540/450}
+.career{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1.45fr 1.45fr;padding:27px 0}
+.career>div{padding:0 9%;border-left:1px solid var(--line)}
+.career>div:first-child{padding-left:0;border:0}
+dt{font-size:14px;font-weight:550;color:var(--sub)}
+dd{font-weight:720;font-size:23px;letter-spacing:-.045em;line-height:1.4;margin-top:5px}
+dd span{font-size:15px;margin-left:12px;color:var(--sub);font-weight:500}
+section{padding-top:64px}
+.section-head{justify-content:space-between;align-items:end;margin-bottom:24px;gap:15px}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.25;letter-spacing:-.055em}
+.section-head small{display:block;color:var(--green);margin-bottom:8px}
+.toggle{padding:7px 0;font-size:14px;font-weight:650;white-space:nowrap;border-bottom:1px solid}
+h3{font-size:clamp(24px,2.6vw,35px);line-height:1.35;letter-spacing:-.05em;margin:10px 0 12px}
+.tagbar{flex-wrap:wrap;gap:8px;margin-top:22px}
+.tagbar span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;color:#45544d;font-weight:550}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:28px 8px}
+summary::-webkit-details-marker{display:none}
+summary strong{font-size:22px;line-height:1.45;letter-spacing:-.04em}
+summary p{color:var(--sub);margin-top:4px;font-size:16px}
+summary:after{content:"+";border:1px solid #bdc8bd;width:36px;height:36px;border-radius:100%;display:grid;place-items:center;font-size:23px;line-height:1;font-weight:400}
+details[open] summary:after{content:"−";background:var(--lime);border-color:var(--lime)}
+summary:hover:after{background:var(--lime)}
+.body{max-width:920px;margin:0 8px 32px;display:grid;gap:15px}
+.body p{display:grid;grid-template-columns:110px 1fr;gap:15px;color:#394840}
+.body b{color:var(--green)}
+.body aside{background:#e9f1e3;border-radius:9px;padding:18px 22px;color:#354937}
+.body aside b{display:block;margin-bottom:4px}
+.previous{border-top:1px solid var(--line)}
+.row{justify-content:space-between;gap:12px;margin-bottom:20px}
+.row time{color:var(--sub)}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:30px;border-top:1px solid var(--line);margin:88px 0 82px;padding-top:48px}
+.about p{font-size:18px;line-height:1.9;color:#3d4c45}
+footer{border-top:1px solid var(--line);justify-content:space-between;padding:26px 0 40px;font-size:14px}
+@media(max-width:1000px){
+.wrap{width:90%}.career>div{padding:0 6%}dd span{display:block;margin:3px 0 0}.intro br{display:none}.intro{max-width:410px}.hero{min-height:430px}
+}
+@media(max-width:760px){
+.wrap{width:89%}nav{height:68px}.links{display:none}.print{padding:7px 12px;font-size:13px}
+.hero{display:flex;flex-direction:column;padding:48px 0 10px;align-items:stretch}
+h1{font-size:clamp(24px,7.5vw,48px);margin:18px 0;line-height:1.33}
+.eyebrow{font-size:10.5px}.hero canvas{width:min(94%,390px);margin:6px auto}.actions{margin-top:23px}
+.link{font-size:14px;padding:11px 16px;gap:11px}
+.career{grid-template-columns:1fr 1fr;gap:16px;padding:19px 0}
+.career>div:first-child{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding:0 0 15px;border-bottom:1px solid var(--line)}
+.career>div:nth-child(2){border:0;padding:0}.career>div:last-child{padding:0 0 0 15px}dd{font-size:18px;margin-top:3px}dd span,dt{font-size:13px}
+section{padding-top:58px}
+.section-head{margin-bottom:18px}.toggle{font-size:12px}.row{align-items:start;flex-direction:column;gap:2px}
+summary{padding:22px 0;gap:12px}summary strong{font-size:19px}summary p{font-size:15px}summary:after{height:30px;width:30px}
+.body{margin:0 0 24px;font-size:15px}.body p{display:block}.body b{display:block;margin-bottom:4px}
+.about{display:block;margin:56px 0;padding-top:32px}.about p{font-size:16px;margin-top:16px}
+}
+@media print{
+@page{margin:14mm}body{background:white;font-size:10.5pt;line-height:1.5}.wrap{width:100%}
+nav,.actions,.hero canvas,.toggle,summary:after,footer,.eyebrow,.tagbar{display:none}
+.hero,.career,.about,section{display:block;min-height:0;padding:10px 0;margin:0}
+.career{display:flex;justify-content:space-between}.career>div{padding:0 12px}dd{font-size:14px}dd span{font-size:12px}
+h1{font-size:22pt;margin:6px 0}h1 br{display:none}h2,h3{font-size:16pt}.intro,.about p,summary p{font-size:10pt}
+details,.about{break-inside:avoid}summary{padding:10px 0}summary strong{font-size:13pt}.body{margin:0 0 12px;gap:7px}.body p{grid-template-columns:80px 1fr}
+#development{break-before:page}
+}
+
+
+html{scroll-padding-top:84px}
+header{position:sticky;top:0;z-index:4;background:#f8f9f5f2;backdrop-filter:blur(12px)}
+nav{height:70px}
+header:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#76bb42;transform-origin:left;transform:scaleX(var(--read,0))}
+.links a[aria-current]{box-shadow:0 3px #8fda4b}
+button,a,summary:after,.hero canvas{transition:background .2s,transform .2s,color .2s}
+button:active,.link:active{transform:scale(.97)}
+.hero canvas:hover{transform:translateY(-6px)}
+.intro{max-width:535px}
+.chapter small,.story small,summary small{color:var(--green);display:block;margin-bottom:10px}
+.chapter p{max-width:730px;color:var(--sub);font-size:18px;margin-top:15px}
+.jump,.feature,.choices{display:grid;gap:10px}
+.jump{grid-template-columns:repeat(4,1fr);margin:32px 0 8px}
+.jump a{display:block;padding:20px;background:#e9efe5;border-radius:12px;font-size:clamp(16px,1.4vw,19px);font-weight:750}
+.jump a:hover{background:var(--lime);transform:translateY(-3px)}
+.jump small{display:block;color:#345744;margin-bottom:12px}.jump i{float:right;font-style:normal}
+.feature{grid-template-columns:1fr 1.04fr;gap:6%;align-items:center;padding:64px 0;border-bottom:1px solid var(--line)}
+.story h3{margin:16px 0 22px}.story p{margin-top:14px;color:#42504a;line-height:1.78;font-size:17px}.story b{color:#172c20}
+.result,.total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#245937;font-size:30px;letter-spacing:-.055em;margin-top:22px;line-height:1.4}
+.result span,.total span{font-size:14px;letter-spacing:-.02em;font-weight:600;color:#485d50}
+.panel{border-radius:20px;padding:clamp(20px,2.6vw,36px);min-width:0}
+.dark{background:radial-gradient(ellipse at 100% 0%,#365542,transparent 55%),#15251f;color:white;--muted:#c5d2ca;--fill:#ffffff10;--edge:#ffffff32;--selected:var(--lime);--on:#17251e}
+.light{background:white;color:var(--ink);border:1px solid var(--line);--muted:var(--sub);--fill:#edf1eb;--edge:var(--line);--selected:#203d30;--on:white}
+.cap,.counts div,.filters,#force,.case-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cap{font-size:13px;color:var(--muted);margin-bottom:20px}
+.dark small{color:var(--lime)}
+h4{font-size:clamp(20px,1.8vw,26px);line-height:1.4;letter-spacing:-.04em;margin:8px 0}
+.panel p,.body .panel p{display:block;font-size:15px;color:var(--muted);line-height:1.65}
+.choices{grid-auto-flow:column;grid-auto-columns:1fr;padding:5px;background:var(--fill);border-radius:12px;margin:18px 0;gap:4px}
+.choices button{padding:11px 3px;letter-spacing:-.04em;font-weight:650;font-size:15px;border-radius:8px}
+.choices button:hover{box-shadow:inset 0 0 0 1px var(--edge)}
+.choices button[aria-pressed=true]{background:var(--selected);color:var(--on)}
+#force{width:100%;font-size:15px;padding:7px 0 14px;text-align:left}
+#force i{flex:none;width:44px;border-radius:16px;background:#687a71;padding:4px}
+#force i:before{display:block;content:"";width:16px;height:16px;border-radius:100%;background:white;transition:transform .23s}
+#force[aria-checked=true] i{background:var(--lime)}
+#force[aria-checked=true] i:before{background:#132c18;transform:translateX(20px)}
+.record{background:#0e1c17;border:1px solid var(--edge);padding:22px;border-radius:14px;margin-top:10px;min-height:174px}
+.dark button:focus-visible{outline-color:var(--lime);outline-offset:2px}
+.total{margin-top:8px;font-size:36px}
+.meter{height:9px;border-radius:8px;background:#e7ece5;margin:8px 0 14px;overflow:hidden}
+.meter i{display:block;background:#6aba43;width:40%;height:100%;border-radius:inherit;transition:width .4s}
+.counts div{padding:8px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.counts b{color:var(--green);flex:none}
+#why{margin:14px 0 10px;color:#24392c;font-weight:600}.panel .note{font-size:13px}
+.case-head{margin:48px 0 12px}.case-head h3{font-size:26px}
+details[open]{background:white;border:1px solid var(--line);border-radius:14px;padding:0 clamp(16px,3vw,38px);margin:12px 0}
+details[open] .body{border-top:1px solid var(--line);padding-top:22px;max-width:none}
+details[open] .body,.enter{animation:appear .25s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.filters{font-size:14px;color:var(--sub);padding-bottom:12px}
+select{padding:7px 12px;font:inherit;border-radius:8px;border:1px solid var(--line);background:white;color:inherit}
+#tickets button{width:100%;display:grid;grid-template-columns:45px 1fr auto;text-align:left;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px;font-size:15px}
+#tickets button:hover,#tickets button[aria-pressed=true]{background:#edf8e5}
+#tickets b{font-size:13px;color:#326448;margin:0}
+#ticketInfo{margin-top:14px;padding:16px;border-radius:12px;background:#edf1eb}
+#route{padding:0;list-style:none;counter-reset:stage;margin:0}
+#route li{padding:12px 0;border-top:1px solid var(--edge);display:flex;gap:15px}
+#route li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);color:var(--lime);font:14px/1.8 Consolas,monospace}
+.printOnly{display:none!important}
+@media(max-width:950px){
+.jump{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr;gap:26px;padding:42px 0}.record{min-height:0}
+}
+@media(max-width:760px){
+nav{height:60px}.links{display:flex;gap:16px;font-size:13px}.brand{font-size:16px}.logo{grid-template-columns:repeat(3,6px)}.logo i{height:6px}
+.print{font-size:0;gap:0;padding:8px}.print:before{content:"PDF ↓";font-size:12px}
+.hero{padding-top:32px}.hero canvas{width:min(78%,325px)}.jump a{padding:14px;font-size:15px}.jump small{font-size:11px;letter-spacing:0}.jump i{display:none}
+.chapter p,.story p{font-size:16px}.story h3{font-size:26px}.result{gap:8px;font-size:26px}.case-head h3{font-size:21px}
+.panel{padding:17px}.choices button{font-size:14px}.body .panel{margin-inline:-10px}.record{padding:16px}
+#queues{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}#queues button:first-child{grid-column:1/-1}
+#tickets button{padding:12px 4px;grid-template-columns:26px 1fr auto;font-size:14px;gap:6px}
+.section-head h2{font-size:23px}.counts div{font-size:14px}
+}
+@media(max-width:375px){.brand .logo{display:none}.jump a{padding:11px;font-size:14px}.jump small{font-size:10px}.cap{flex-wrap:wrap}.links{gap:10px}}
+@media print{
+header,.jump,.panel,.tagbar,.toggle,footer,.hero canvas,.actions,.eyebrow,summary:after{display:none!important}
+.body .printOnly{display:block!important}
+.feature{display:block;break-inside:avoid;padding:12px 0}.story p,.chapter p{font-size:10.5pt;margin-top:6px}.story h3{margin:5px 0}.story br{display:none}.story br:after{content:" "}.result{font-size:15pt;margin-top:8px}.case-head{margin:10px 0}.case-head h3{font-size:15pt}
+details[open]{padding:0 12px}details[open] .body{padding-top:6px}.body p{display:block}.body b{margin-right:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media screen and (max-width:540px){.story h3{font-size:clamp(21px,6.4vw,26px)}.chapter h2{font-size:clamp(21px,6vw,26px)}.story small{letter-spacing:0}.print{min-height:38px}.jump{gap:7px}.choices button{min-height:44px}.result span{font-size:13px}}
+@media print{.story h3{line-height:1.25}.chapter small,.story small{margin-bottom:4px}.feature,.chapter{break-inside:avoid}.story p{line-height:1.5}.about{break-before:auto}}
+
+@media screen{
+.wrap{width:min(1100px,90%)}
+nav{height:62px}
+.hero{display:grid;grid-template-columns:1fr 230px;min-height:0;padding:18px 0;gap:14px}
+.hero canvas{width:100%;max-height:180px;margin:0;object-fit:contain}
+h1{font-size:clamp(26px,3.1vw,39px);margin:0 0 10px;line-height:1.22}
+h1 br{display:none}
+.intro{font-size:16px;max-width:none;line-height:1.55}
+.actions{margin-top:14px}.actions .link{font-size:13px;padding:7px 14px}
+.career{padding:15px 0;grid-template-columns:.8fr 1.4fr 1.3fr}
+.career>div{padding:0 0 0 7%}.career>div:first-child{padding:0}
+dt{font-size:13px}dd{font-size:19px;margin-top:1px}dd span{display:inline;margin-left:8px;font-size:14px}
+#security{padding-top:32px}
+.chapter{display:flex;align-items:baseline;gap:15px;margin-bottom:16px}
+.chapter h2,#development h2,.about h2{font-size:26px}.chapter span{font-size:14px;color:var(--sub)}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.highlight{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;background:#182c24;color:white;border-radius:16px;padding:24px 28px;letter-spacing:-.025em}
+.highlight:hover{transform:translateY(-3px)}
+.highlight[aria-expanded=true]{box-shadow:0 0 0 3px #75ba42}
+.highlight .kicker{color:#b4f567;font-weight:650;font-size:14px}
+.highlight strong{font-size:clamp(24px,2.55vw,33px);line-height:1.32;letter-spacing:-.055em;margin:10px 0}
+.highlight em{color:#b4f567;font-style:normal}
+.highlight .one{display:block;color:#dde8e0;font-size:16px;line-height:1.55;margin-bottom:19px;max-width:460px}
+.highlight .more{margin-top:auto;display:flex;width:100%;justify-content:space-between;border-top:1px solid #ffffff30;padding-top:12px;align-items:center;font-size:14px;font-weight:650}
+.more:after{content:"+";font:24px/1 Arial}
+[aria-expanded=true] .more:after{content:"−"}
+#count{background:#dcf2c9;color:#172b1b}
+#count .kicker,#count em{color:#285d2b}
+#count .one{color:#324930}#count .more{border-color:#283f2b33}
+.feature{grid-column:1/-1;padding:26px 0;animation:appear .22s ease-out}
+.feature[hidden]{display:none}
+.story h3{font-size:27px;margin:0 0 14px}.story p{font-size:16px;line-height:1.6;margin-top:10px}
+.result{display:none}
+.secondary{margin-top:12px}
+.secondary summary{padding:18px 8px}
+.secondary summary div{display:grid;grid-template-columns:155px 1fr;align-items:center;column-gap:14px}
+.secondary summary small{margin:0;grid-row:1/3;font-size:13px}
+.secondary summary strong{font-size:19px}
+.secondary summary p{font-size:15px;margin:0}
+#development{padding-top:45px}
+#development summary{padding-block:18px}
+#development summary strong{font-size:19px}
+.about{margin:52px 0}.about p{font-size:16px}
+}
+@media screen and (max-width:960px){
+.hero{grid-template-columns:1fr 155px}h1 br{display:inline}
+.highlight{padding:20px}.highlight .one{font-size:15px}
+.career dd span{display:block;margin:2px 0 0}.secondary summary div{grid-template-columns:130px 1fr}
+}
+@media screen and (max-width:760px){
+.hero{display:block;padding:22px 0}.hero canvas,.actions,.links a[href="#development"]{display:none}
+h1{font-size:clamp(21px,6vw,32px)}.intro{font-size:14px}
+.career{grid-template-columns:1fr 1fr;gap:10px;padding:11px 0}
+.career>div:first-child{padding-bottom:8px}.career>div:nth-child(2){padding:0}
+.career dd{font-size:16px}.career dd span{font-size:13px}
+.chapter{display:block;margin-bottom:12px}.chapter h2,#development h2{font-size:22px}.chapter span{font-size:13px}
+#security{padding-top:22px}.highlights{grid-template-columns:1fr;gap:10px}
+.highlight{padding:16px 18px}.highlight .kicker{font-size:12px}.highlight strong{margin:5px 0;font-size:23px}
+.highlight .one{margin:0;font-size:14px;max-width:none}.highlight .more{position:absolute;right:18px;top:16px;width:auto;font-size:0;border:0;padding:0}
+.feature{padding:16px 0}.story h3{font-size:22px}.feature#policy-details{grid-row:2}
+.secondary summary div{display:block}.secondary summary small{margin-bottom:5px}.secondary summary p{font-size:14px;margin-top:4px}
+.secondary summary strong,#development summary strong{font-size:17px}
+}
+@media print{.highlight,.chapter span{display:none}.feature[hidden]{display:block!important}.feature h3{font-size:15pt}}
+ .chapter{flex-wrap:wrap;align-items:center}
+.throughput{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:600;color:#354d3e}
+.throughput strong{font-size:22px;line-height:1.4;color:#205633;letter-spacing:-.045em;background:linear-gradient(transparent 68%,#c6f896 68%,#c6f896 94%,transparent 94%)}
+@media screen and (max-width:1000px){.throughput{width:100%;margin:0}.chapter{row-gap:6px}}
+@media screen and (max-width:760px){.throughput{margin-top:10px;gap:7px;font-size:14px}.throughput strong{font-size:19px}}
+@media print{.throughput,.throughput strong{font-size:12pt;color:black}}
+</style>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="주요 메뉴">
+<a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>김수운</a>
+<div class="links"><a href="#career">경력</a><a href="#development">개발 사례</a><a href="#about">자기소개</a></div>
+<button class="print" onclick="window.print()">인쇄 · PDF 저장 <span aria-hidden="true">↗</span></button>
+</nav></header>
+<main class="wrap">
+<div class="hero">
+<div>
+<h1>프로덕트 엔지니어를 목표로 하는 <br><mark>김수운</mark>입니다.</h1>
+<p class="intro">반복 업무를 자동화하고, 현장에서 받은 피드백으로 제품을 개선합니다.</p>
+<div class="actions"><a class="link primary" href="#career">경력 보기 <b>↓</b></a></div>
+</div>
+<canvas width="1350" height="1125" aria-hidden="true"></canvas>
+</div>
+<dl class="career" id="career">
+<div><dt>총 경력</dt><dd>2년 9개월</dd></div>
+<div><dt>씨엠티정보통신</dt><dd>SOAR 엔지니어 <span>1년 1개월</span></dd></div>
+<div><dt>위젯누리</dt><dd>Windows 개발 <span>1년 8개월</span></dd></div>
+</dl>
+<section id="security">
+<div class="chapter"><h2>항공사 보안관제 자동화</h2><span>씨엠티정보통신 · FortiSOAR 구축</span><div class="throughput">자동화 대상 이벤트 처리량 <strong>90% 이상 증가</strong></div></div>
+<div class="highlights">
+<button class="highlight" id="policy" aria-expanded="false" aria-controls="policy-details">
+<span class="kicker">01　시스템 설계</span>
+<strong>대응 정책 <em>약 50개</em> 운영</strong>
+<span class="one">시간대와 비상 상황에 맞춰 관제팀이 직접 대응 기준을 바꿀 수 있는 정책 모듈을 설계했습니다.</span>
+<span class="more">정책 설계와 동작 예시</span></button>
+<button class="highlight" id="count" aria-expanded="false" aria-controls="count-details">
+<span class="kicker">02　문제 발견과 고객 설득</span>
+<strong>집계 개선안 <em>전체 채택</em></strong>
+<span class="one">자동 처리 실적이 누락되는 원인을 찾아 고객사에 직접 발표하고, 집계 기준을 메일에서 티켓으로 바꿨습니다.</span>
+<span class="more">집계 방식 비교</span></button>
+<article id="policy-details" class="feature" aria-labelledby="policy" hidden>
+<div class="story">
+<h3>대응 기준과 실행 절차를 분리한 이유</h3>
+<p>같은 이벤트도 주간과 야간의 대응 절차가 달랐습니다. 공휴일이나 이벤트가 급증하는 상황까지 고려하면, 처리 절차에 모든 조건을 넣을수록 변경이 어려워집니다.</p>
+<p>보안 운영 정책 모듈(SOP)을 직접 설계해 <b>대응 기준과 실행 절차를 분리</b>했습니다. 운영자가 이벤트별로 근무 시간과 예외 날짜, 티켓 번호 규칙, 실행할 플레이북을 설정할 수 있게 했습니다.</p>
+<p>이벤트가 급증하면 시간에 관계없이 대응 강도를 높일 수 있도록 강제 주간 모드를 추가했습니다.</p>
+<strong class="result">약 50개 <span>현재 등록된 대응 정책</span></strong></div>
+<div class="panel dark">
+<div class="cap"><small>POLICY LAB</small><span>동작 예시</span></div>
+<h4>같은 이벤트, 다른 대응</h4>
+<p>IP 차단이 필요한 이벤트를 예로 들어 근무 조건에 따라 어떤 절차가 선택되는지 확인해 보세요.</p>
+<div class="choices" id="times" role="group" aria-label="이벤트 발생 조건"><button aria-pressed="true">주간</button><button aria-pressed="false">야간</button><button aria-pressed="false">공휴일</button></div>
+<button id="force" role="switch" aria-checked="false">이벤트 급증 시 강제 주간 모드 <i></i></button>
+<div class="record" aria-live="polite" id="policyDemo"><small>이벤트 발생　→　정책 조회　→　티켓 발급</small><h4 id="mode">주간 대응 절차</h4><p id="modeText">주간 기준에 따라 담당 부서에 차단 요청 메일을 발송합니다.</p></div>
+</div></article>
+<article id="count-details" class="feature" aria-labelledby="count" hidden>
+<div class="story">
+<h3>메일 없이 처리한 업무가<br> 실적에서 빠지고 있었습니다</h3>
+<p>그룹사별 실적 집계 기능을 개발하다가 메일 발송 기록으로 처리 건수를 세고 있다는 점을 발견했습니다. IP를 자동으로 차단해도 메일을 보내지 않으면 실적에 남지 않았습니다.</p>
+<p>실제 처리 유형별로 두 집계 방식의 차이를 비교하고, <b>티켓에 연결된 그룹사별로 한 건씩 집계</b>하는 방안을 제안했습니다. 오탐도 종결 사유를 남겨 실제 조치와 구분하도록 했습니다.</p>
+<p>비교 자료를 직접 작성해 고객사에 발표했습니다. 고객사는 제안을 바로 채택했고, 전체 티켓 발급부터 그룹사별 집계와 대시보드 조회까지 운영에 적용했습니다.</p>
+<strong class="result">전체 채택 <span>고객사 발표 후 실제 운영에 반영</span></strong></div>
+<div class="panel light">
+<div class="cap"><small>COUNTING LAB</small><span>제안서 예시 데이터</span></div>
+<h4>같은 티켓 4건을 어떻게 셀까요?</h4>
+<div class="choices" id="compare" role="group" aria-label="집계 기준"><button aria-pressed="true">기존 · 메일 기준</button><button aria-pressed="false">개선 · 티켓 기준</button></div>
+<div id="tally" aria-live="polite" aria-atomic="true">
+<div class="total"><strong id="sum">2건</strong><span>그룹사별 집계 합계</span></div>
+<div class="meter"><i></i></div>
+<div class="counts"><div>두 그룹사에 정탐 메일 발송 <b>2건</b></div><div>오탐 판별 후 종결 <b>미집계</b></div><div>IP 자동 차단 <b>미집계</b></div><div>다크웹 계정 유출 처리 <b>미집계</b></div></div>
+<p id="why">두 그룹사에 보낸 메일만 집계됩니다. 나머지 세 건은 처리 이력이 통계에 잡히지 않습니다.</p></div>
+<p class="note">제안서의 비교 예시입니다. 실제 운영 실적이나 증가율을 뜻하지 않습니다.</p></div></article>
+</div><div class="secondary">
+<details id="dashboard"><summary><div><small>03　/　사용자 경험</small><strong>관제 화면 개발</strong><p>Excel에 기록하던 티켓을 긴급도와 처리 상태별로 확인하도록 바꿨습니다.</p></div></summary>
+<div class="body"><p><b>현장 관찰</b>관제팀은 Excel에 처리 내역을 기록했습니다. 업무를 시작할 때는 쌓인 기록에서 지금 바로 대응할 티켓과 이미 자동으로 끝난 티켓을 구분할 수 있어야 했습니다.</p>
+<p><b>화면 설계</b>신규·긴급, 분석 중, 조치 완료, 자동 종결로 티켓을 분류했습니다. 관제팀이 그룹사별로 목록을 좁히고 같은 화면에서 상세 내역을 확인할 수 있게 했습니다. 운영 중에도 담당자 의견을 받아 화면을 개선했습니다.</p>
+<p><b>반복 작업 개선</b>티켓 여러 건의 상태 변경과 의견 등록을 한 번에 처리할 수 있게 했습니다. 신고 메일도 여러 창을 오가며 정보를 다시 입력하던 과정을 줄여 원문 확인부터 분석, 회신까지 한 화면에 모았습니다.</p>
+<div class="panel light"><div class="cap"><small>관제 업무 화면 체험</small><span>가상 데이터</span></div>
+<div class="choices" id="queues" role="group" aria-label="처리 상태"><button aria-pressed="true">전체</button><button aria-pressed="false">신규·긴급</button><button aria-pressed="false">분석 중</button><button aria-pressed="false">조치 완료</button><button aria-pressed="false">자동 종결</button></div>
+<div class="filters"><label>그룹사 <select id="company"><option>전체</option><option>A사</option><option>B사</option></select></label><span id="matches" aria-live="polite"></span></div>
+<div id="tickets"></div><div id="ticketInfo" aria-live="polite"></div></div></div></details>
+<details id="leaks"><summary><div><small>04　/　업무 자동화</small><strong>다크웹 계정 유출 대응 자동화</strong><p>계정 확인부터 조치와 안내까지 자동화해 담당자는 결과만 검수합니다.</p></div></summary>
+<div class="body"><p><b>설계 기준</b>고객 계정과 임직원 계정은 조치 대상과 절차가 달랐습니다. 정책에 따라 티켓을 발급하고 계정 유형별로 필요한 작업을 나눴습니다.</p>
+<p><b>운영 전환</b>담당자의 피드백을 반영해 메일 양식을 개선하고, 계정 정보가 정확히 연결되는지 검토한 뒤 그룹사별로 적용 범위를 넓혔습니다. 이제 관제 담당자는 티켓 발급과 자동 처리 결과를 확인합니다.</p>
+<div class="panel dark"><div class="cap"><small>계정별 대응 흐름</small><span>동작 예시</span></div>
+<div class="choices" id="accounts" role="group" aria-label="유출 계정 유형"><button aria-pressed="true">고객 계정</button><button aria-pressed="false">임직원 계정</button></div>
+<ol id="route" aria-live="polite"></ol></div>
+<p class="printOnly">고객 계정은 보안 담당자에게 자동 통지합니다. 임직원 계정은 계정 및 접근 권한 관리(IAM) 시스템에서 재직 여부를 확인하고 재직자에게 비밀번호 만료 및 재설정 요구와 안내 메일 발송을 적용합니다.</p></div></details></div></section><section id="development">
+<div class="section-head"><div><small>위젯누리　/　Windows 개발자</small><h2>Windows 개발 경력</h2></div><button class="toggle">모두 펼치기</button></div>
+<div class="row"><b>위젯누리 · 기업부설연구소 연구원</b><time>2020.11 — 2022.06</time></div>
+<div class="previous">
+<details><summary><div><strong>랜섬웨어 분류 연구를 위한 데이터 수집 자동화</strong><p>학습 데이터 수집 과정의 약 70%를 자동화하고, 분류 실험에서 정확도 80% 이상을 기록했습니다.</p></div></summary>
+<div class="body"><p><b>과제</b>사내에 선행 사례가 없어 학습에 쓸 정보부터 선정해야 했습니다. 모델별 성능을 비교하려면 여러 파일에서 일관된 기준으로 데이터를 수집해야 했습니다.</p>
+<p><b>해결 과정</b>논문과 전문 서적 약 50편을 검토하고 Windows 실행 파일에서 API 호출 정보를 추출하는 모듈을 개발했습니다. 수집한 데이터를 정규화하고 여러 알고리즘과 설정을 비교해 성능 평가를 마쳤습니다.</p></div></details>
+<details><summary><div><strong>은행 ATM 관리 시스템 연동 에이전트 개발</strong><p>협력사 개발이 약 2주 늦어진 상황에서 내부 QA를 7일 앞당겨 시작해 납기를 지켰습니다.</p></div></summary>
+<div class="body"><p><b>과제</b>장비 데이터 확보가 지연되는 동안에도 연동 테스트를 진행해야 했습니다. 통신 규격도 계속 바뀌고 있었습니다.</p>
+<p><b>해결 과정</b>서버팀과 통신 규격을 정하고 협력사와 매일 5분씩 변경 사항을 확인했습니다. 직접 만든 테스트 데이터로 ATM 상태와 명령 처리 결과를 서버에 전달하는 기능을 먼저 검증했습니다.</p></div></details>
+<details><summary><div><strong>Windows 반복 작업 자동화 도구 개발</strong><p>반복적인 프로그램 조작을 자동화하는 도구를 개발해 전시회에서 시연했습니다.</p></div></summary>
+<div class="body"><p><b>담당 업무</b>2021년 12월부터 2022년 4월까지 Windows 애플리케이션을 제어하는 RPA 프로그램을 구현하고 시연을 맡았습니다.</p></div></details>
+<details><summary><div><strong>PC 상태 진단 애플리케이션 개발</strong><p>PC 상태를 진단하는 기능을 개발하고 보안 제품의 결함을 수정했습니다.</p></div></summary>
+<div class="body"><p><b>제품 검증</b>PC 자산 관리, 랜섬웨어 예방, 실행 허용 목록 기반 보안 제품의 기능을 테스트하고 확인한 버그를 수정했습니다.</p></div></details>
+</div>
+</section>
+<section id="about" class="about"><h2>제가 일하는 방식</h2><div>
+<p>저는 사용자가 일을 시작해 결과를 확인하기까지 어떤 과정을 거치는지 먼저 살펴봅니다. 그 과정에서 반복하는 작업과 직접 판단해야 하는 일을 구분하고, 어떤 부분을 자동화하면 가장 도움이 될지 사용자와 함께 정합니다.</p>
+<p style="margin-top:1em">기능을 만들고 나면 사용자가 어떤 일을 덜 하게 됐는지, 결과를 제대로 확인할 수 있는지까지 살핍니다. 앞으로도 문제를 정의하는 순간부터 개발과 배포, 운영까지 책임지고 사용자의 피드백과 실제 데이터를 바탕으로 제품을 개선하는 프로덕트 엔지니어로 성장하고 싶습니다.</p></div></section>
+</main><footer class="wrap"><b>김수운 · 프로덕트 엔지니어 포트폴리오</b><a href="#top">맨 위로 ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+function group(id,render){
+ const buttons=all('#'+id+' button');
+ buttons.forEach((b,i)=>{
+ b.onclick=()=>{buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));render(i)};
+ b.onkeydown=e=>{
+ const k={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[e.key];
+ if(k===undefined)return;e.preventDefault();buttons[k].focus();buttons[k].click();
+ };
+ });render(0);
+}
+let period=0,forced=false;
+function policy(){
+ const day=forced||period===0;
+ $('#mode').textContent=forced?'강제 주간 대응':day?'주간 대응 절차':'야간 대응 절차';
+ $('#modeText').textContent=(forced?'이벤트 급증에 따라 주간 기준을 우선합니다. ':period===2?'예외 날짜에는 야간 기준을 적용합니다. ':'')+(day?'담당 부서에 차단 요청 메일을 발송합니다.':'관제 담당자가 직접 차단을 수행합니다.');
+}
+group('times',i=>{period=i;policy()});
+$('#force').onclick=()=>{forced=!forced;$('#force').setAttribute('aria-checked',forced);policy()};
+group('compare',i=>{
+ $('#sum').textContent=i?'5건':'2건';$('.meter i').style.width=i?'100%':'40%';
+ all('.counts b').slice(1).forEach(b=>b.textContent=i?'1건':'미집계');
+ $('#why').textContent=i?'두 그룹사에 연결된 티켓은 각각 1건으로 셉니다. 자동 처리 2건과 오탐 이력 1건도 구분해 기록합니다.':'두 그룹사에 보낸 메일만 집계됩니다. 나머지 세 건은 처리 이력이 통계에 잡히지 않습니다.';
+});
+const records=[
+ ['A사','의심스러운 로그인','신규·긴급','신규 이벤트입니다. 원본 기록과 대상 계정을 확인해 주세요.'],
+ ['B사','신고 메일 접수','분석 중','담당자가 원문과 분석 결과를 비교하고 있습니다.'],
+ ['A사','계정 유출 알림','조치 완료','담당자가 처리 결과를 검수했습니다.'],
+ ['B사','IP 차단','자동 종결','자동 차단 결과가 티켓에 기록됐습니다.']
+];
+let queue=0;
+function display(){
+ const org=$('#company').value, status=all('#queues button')[queue].textContent;
+ const rows=records.filter(r=>(!queue||status===r[2])&&(org==='전체'||org===r[0]));
+ $('#matches').textContent=rows.length+'건';$('#tickets').replaceChildren();
+ for(const r of rows){
+ const btn=document.createElement('button');
+ ['span','span','b'].forEach((tag,i)=>{const cell=document.createElement(tag);cell.textContent=r[i];btn.append(cell)});
+ btn.onclick=()=>{all('#tickets button').forEach(b=>b.setAttribute('aria-pressed',b===btn));$('#ticketInfo').textContent=r[1]+' · '+r[3]};
+ $('#tickets').append(btn);
+ }
+ if(rows.length)$('#tickets button').click();else $('#ticketInfo').textContent='조건에 맞는 티켓이 없습니다. 그룹사나 처리 상태를 바꿔 보세요.';
+}
+group('queues',i=>{queue=i;display()});$('#company').onchange=display;
+group('accounts',i=>{
+ const path=['다크웹 계정 유출 이벤트 발생','대응 정책(SOP) 조회 및 티켓 자동 발급',...(i?['계정 및 접근 권한 관리(IAM) 시스템에서 재직 여부 확인','재직자 계정의 비밀번호 만료 처리 및 재설정 요구','안내 메일 자동 발송']:['보안 담당자에게 메일 자동 발송']),'관제 담당자가 티켓 발급과 자동 처리 결과 검수'];
+ $('#route').replaceChildren(...path.map(t=>{const li=document.createElement('li');li.textContent=t;li.className='enter';return li}));
+});
+for(const toggle of all('.toggle')){
+ const items=Array.from(toggle.closest('section').querySelectorAll('details'));
+ const expanded=()=>items.every(item=>item.open);
+ const label=()=>{toggle.textContent=expanded()?'모두 접기':'모두 펼치기'};
+ toggle.onclick=()=>{const value=!expanded();items.forEach(n=>n.open=value);label()};
+ items.forEach(n=>n.addEventListener('toggle',label));
+}
+const highlights=all('.highlight');
+function activate(selected){
+ for(const button of highlights){
+  const on=button===selected;
+  button.setAttribute('aria-expanded',String(on));
+  document.getElementById(button.getAttribute('aria-controls')).hidden=!on;
+ }
+}
+highlights.forEach(btn=>btn.onclick=()=>{
+ const open=btn.getAttribute('aria-expanded')==='false';
+ activate(open?btn:null);
+ if(open && (btn.getBoundingClientRect().top>innerHeight*.33 || btn.getBoundingClientRect().top<65))btn.scrollIntoView?.({block:'start'});
+});
+function reveal(){const el=document.getElementById(location.hash.slice(1));if(el?.matches('details'))el.open=true}
+addEventListener('hashchange',reveal);reveal();
+let saved,selectedBeforePrint;
+addEventListener('beforeprint',()=>{if(saved)return;selectedBeforePrint=highlights.find(n=>n.getAttribute('aria-expanded')==='true');all('.feature').forEach(n=>n.hidden=false);saved=all('details:not([open])');saved.forEach(n=>n.open=true)});
+addEventListener('afterprint',()=>{saved?.forEach(n=>n.open=false);if(saved)activate(selectedBeforePrint);saved=null});
+const links=all('.links a');
+function track(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.documentElement.style.setProperty('--read',Math.max(0,Math.min(1,scrollY/Math.max(max,1))));
+ const current=scrollY>=max-2?links.at(-1):links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.35).at(-1);
+ links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.addEventListener('toggle',track,true);track();
+// Isometric policy stack. Local coordinates keep the traces aligned with each plate.
+const ctx = document.querySelector('canvas').getContext('2d');
+ctx.scale(2.5,2.5);
+const ink = '#1a2922';
+function path(points, fill, stroke=ink, width=1.6) {
+  ctx.beginPath();
+  for(const [x,y] of points) ctx.lineTo(x,y);
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function dot(x,y,r,fill,stroke=null) {
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke()}
+}
+ctx.lineJoin='round';
+for(let x=10;x<540;x+=16){
+  for(let y=10;y<450;y+=16){
+    const opacity = Math.max(0,1.1-Math.hypot((x-270)/270,(y-225)/225));
+    dot(x,y,1.1,'rgba(50,80,60,'+opacity*.4+')');
+  }
+}
+for(const direction of [1,-1]){
+  ctx.save();ctx.translate(270,237);ctx.scale(direction,1);
+  for(const [offset,reach] of [[-92,225],[-72,245],[22,240],[42,214],[62,235]]){
+    const start = offset>0 ? 111 : 87;
+    const end = offset>0 ? offset+50 : offset-40;
+    path([[start,offset],[155,offset],[198,end],[reach,end]],null,'#71867a',1.4);
+    dot(reach,end,4.5,'#b4f567',ink);
+  }
+  ctx.restore();
+}
+function plate(y,top,side,edge) {
+  const face=[[270,y-81],[420,y-4],[420,y+4],[270,y+81],[120,y+4],[120,y-4]];
+  path([[120,y],[420,y],[420,y+23],[270,y+101],[120,y+23]],side);
+  path([[270,y+81],[420,y+4],[420,y+23],[270,y+101]],edge);
+  path(face,top);
+  for(let i=0;i<3;i++)dot(140+i*10,y+23+i*5,2.4,'#baf578',ink);
+  for(let i=0;i<9;i++)path([[345+i*6,y+48-i*3],[345+i*6,y+56-i*3]],null,ink,2);
+}
+path([[270,246],[438,332],[270,419],[102,332]],'#dfe6da',null);
+plate(292,'#e7eee5','#92a198','#bbc8bf');
+plate(224,'#b9f875','#7abb46','#96d85b');
+for(const x of [150,390,270]){
+  ctx.setLineDash([4,5]);
+  path([[x,x===270?218:158],[x,x===270?305:245]],null,ink,1.4);
+  ctx.setLineDash([]);
+}
+plate(148,'#fff','#bcc9c0','#d9e1da');
+ctx.save();ctx.translate(270,148);ctx.transform(1,.51,-1,.51,0,0);
+ctx.beginPath();ctx.roundRect(-61,-61,122,122,16);ctx.fillStyle=ink;ctx.fill();
+ctx.strokeStyle='#b4f567';ctx.lineWidth=10;
+path([[-35,-24],[-10,0],[-35,24]],null,'#b4f567',10);
+path([[1,24],[35,24]],null,'#b4f567',10);
+ctx.restore();
+for(const [x,y] of [[121,81],[438,182],[377,385],[69,244]]){
+  path([[x-6,y],[x+6,y]],null,ink,1.7);
+  path([[x,y-6],[x,y+6]],null,ink,1.7);
+}
+</script>
+</body>
+</html>
